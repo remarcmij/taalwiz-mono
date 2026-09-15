@@ -133,11 +133,12 @@ export default class StevensParser extends ParserBase {
         }
 
         case Token.LeftBracket: {
-          // `[...]` holds an editorial note (not indexed). Tolerate one that
-          // runs off the end of the line: Stevens notes sometimes span several
-          // lines, and a few use `[...)` typos. Skip to the close or EOL either
-          // way rather than aborting the entry.
-          this.skipBracket(tokenizer);
+          // `[...]` holds an editorial note (not indexed).
+          this.skipUntilSentinelToken(
+            tokenizer,
+            Token.RightBracket,
+            'unterminated "[" bracket in editorial note'
+          );
           break;
         }
 
@@ -298,16 +299,6 @@ export default class StevensParser extends ParserBase {
           token = tokenizer.next();
         }
       }
-    }
-  }
-
-  // Skip an editorial `[...]` note. Unlike skipUntilSentinelToken, tolerates a
-  // bracket that is not closed on the line (multi-line notes and `[...)` typos):
-  // stop at the closing `]` or end of line, indexing nothing either way.
-  skipBracket(tokenizer: Tokenizer): void {
-    let token = tokenizer.next();
-    while (token !== Token.RightBracket && token !== Token.Done) {
-      token = tokenizer.next();
     }
   }
 
