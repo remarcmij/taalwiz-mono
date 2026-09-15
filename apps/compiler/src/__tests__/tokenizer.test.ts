@@ -39,7 +39,7 @@ describe('Tokenizer', () => {
   });
 
   it('should recognize all token types', () => {
-    const text = 'abc ** * __ _ ~,;1[]$';
+    const text = 'abc ** * __ _ ~,;1[]→=$';
     const expectedTokens = [
       Token.Word,
       Token.DblStar,
@@ -52,6 +52,8 @@ describe('Tokenizer', () => {
       Token.Numeric,
       Token.LeftBracket,
       Token.RightBracket,
+      Token.Arrow,
+      Token.Equals,
       Token.Other,
       Token.Done,
     ];
@@ -68,6 +70,8 @@ describe('Tokenizer', () => {
       '1',
       '[',
       ']',
+      '→',
+      '=',
       '$',
       '',
     ];
