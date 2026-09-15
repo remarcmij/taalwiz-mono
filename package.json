@@ -9,7 +9,9 @@
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
     "test": "turbo run test",
-    "killdev": "lsof -ti :3000 | xargs kill -9"
+    "killdev": "lsof -ti :3000 | xargs kill -9",
+    "start-mongo": "container start mongo",
+    "stop-mongo": "container stop mongo"
   },
   "devDependencies": {
     "prettier": "^3.6.2",
